@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RainCast — Analytics</title>
+  <meta name="description" content="Model analytics and performance comparison for the Rainfall Prediction AI system."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+<div class="rain-bg" id="rainBg"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nav-icon">🌧️</span>
+    <span class="nav-title">RainCast</span>
+    <span class="nav-badge">AI Prediction</span>
+  </div>
+  <div class="nav-links">
+    <a href="/" class="nav-link">Dashboard</a>
+    <a href="/analytics" class="nav-link active">Analytics</a>
+  </div>
+</nav>
+
+<section class="hero hero-sm">
+  <div class="hero-content">
+    <h1 class="hero-title">Model <span class="gradient-text">Analytics</span></h1>
+    <p class="hero-subtitle">Comprehensive performance comparison of all trained ML models.</p>
+  </div>
+</section>
+
+<main class="analytics-main">
+
+  {% if metrics %}
+
+  <!-- ── BEST MODEL BANNER ── -->
+  <div class="best-model-banner glass-card">
+    <div class="banner-left">
+      <div class="trophy-icon">🏆</div>
+      <div>
+        <div class="banner-title">Best Performing Model</div>
+        <div class="banner-model">{{ metrics.best_model }}</div>
+      </div>
+    </div>
+    <div class="banner-metrics">
+      <div class="bm-stat">
+        <div class="bm-val">{{ metrics.models[metrics.best_model].accuracy }}%</div>
+        <div class="bm-label">Accuracy</div>
+      </div>
+      <div class="bm-stat">
+        <div class="bm-val">{{ metrics.models[metrics.best_model].roc_auc }}%</div>
+        <div class="bm-label">ROC-AUC</div>
+      </div>
+      <div class="bm-stat">
+        <div class="bm-val">{{ metrics.models[metrics.best_model].f1 }}%</div>
+        <div class="bm-label">F1-Score</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODEL COMPARISON TABLE ── -->
+  <div class="glass-card analytics-card">
+    <h2 class="analytics-section-title">📊 Model Performance Comparison</h2>
+    <div class="table-wrap">
+      <table class="metrics-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Accuracy</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1 Score</th>
+            <th>ROC-AUC</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for name, m in metrics.models.items() %}
+          <tr {% if name == metrics.best_model %}class="best-row"{% endif %}>
+            <td>
+              {% if name == metrics.best_model %}<span class="best-badge">🏆</span>{% endif %}
+              {{ name }}
+            </td>
+            <td><div class="metric-bar-cell"><div class="bar" style="width:{{ m.accuracy }}%"></div><span>{{ m.accuracy }}%</span></div></td>
+            <td><div class="metric-bar-cell"><div class="bar bar-2" style="width:{{ m.precision }}%"></div><span>{{ m.precision }}%</span></div></td>
+            <td><div class="metric-bar-cell"><div class="bar bar-3" style="width:{{ m.recall }}%"></div><span>{{ m.recall }}%</span></div></td>
+            <td><div class="metric-bar-cell"><div class="bar bar-4" style="width:{{ m.f1 }}%"></div><span>{{ m.f1 }}%</span></div></td>
+            <td><div class="metric-bar-cell"><div class="bar" style="width:{{ m.roc_auc }}%"></div><span>{{ m.roc_auc }}%</span></div></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── CHARTS GRID ── -->
+  <div class="charts-grid">
+    <div class="glass-card chart-card">
+      <h3 class="chart-title">📈 ROC Curves</h3>
+      <img src="{{ url_for('static', filename='charts/roc_curve.png') }}"
+           alt="ROC Curves" class="chart-img" onerror="this.parentElement.classList.add('chart-missing')"/>
+    </div>
+    <div class="glass-card chart-card">
+      <h3 class="chart-title">📊 Metrics Comparison</h3>
+      <img src="{{ url_for('static', filename='charts/model_comparison.png') }}"
+           alt="Model Comparison" class="chart-img" onerror="this.parentElement.classList.add('chart-missing')"/>
+    </div>
+    <div class="glass-card chart-card">
+      <h3 class="chart-title">🎯 Feature Importance</h3>
+      <img src="{{ url_for('static', filename='charts/feature_importance.png') }}"
+           alt="Feature Importance" class="chart-img" onerror="this.parentElement.classList.add('chart-missing')"/>
+    </div>
+    <div class="glass-card chart-card">
+      <h3 class="chart-title">🔲 Confusion Matrix</h3>
+      <img src="{{ url_for('static', filename='charts/confusion_matrix.png') }}"
+           alt="Confusion Matrix" class="chart-img" onerror="this.parentElement.classList.add('chart-missing')"/>
+    </div>
+    <div class="glass-card chart-card chart-card-sm">
+      <h3 class="chart-title">🍩 Class Distribution</h3>
+      <img src="{{ url_for('static', filename='charts/class_distribution.png') }}"
+           alt="Class Distribution" class="chart-img" onerror="this.parentElement.classList.add('chart-missing')"/>
+    </div>
+    <div class="glass-card chart-card chart-card-sm info-card">
+      <h3 class="chart-title">📋 Dataset Info</h3>
+      <ul class="info-list">
+        <li><span>Dataset</span><strong>WeatherAUS</strong></li>
+        <li><span>Rows</span><strong>~145,460</strong></li>
+        <li><span>Features</span><strong>20</strong></li>
+        <li><span>Target</span><strong>RainTomorrow</strong></li>
+        <li><span>Train Split</span><strong>80%</strong></li>
+        <li><span>Test Split</span><strong>20%</strong></li>
+        <li><span>Imbalance Fix</span><strong>RandomOverSampler</strong></li>
+        <li><span>Scaling</span><strong>StandardScaler</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── FEATURE LIST ── -->
+  <div class="glass-card analytics-card">
+    <h2 class="analytics-section-title">🔢 Features Used ({{ metrics.features | length }})</h2>
+    <div class="feature-chips">
+      {% for f in metrics.features %}
+      <span class="feature-chip">{{ f }}</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% else %}
+  <div class="glass-card no-model-card">
+    <div class="no-model-icon">⚠️</div>
+    <h2>No Model Data Found</h2>
+    <p>Please run <code>python train.py</code> to train the models first.</p>
+    <a href="/" class="predict-btn" style="text-decoration:none;display:inline-flex;margin-top:1rem;">Go to Dashboard</a>
+  </div>
+  {% endif %}
+
+</main>
+
+<footer class="footer">
+  <p>Built with 🤖 ML · WeatherAUS Dataset · Flask + Scikit-learn · XGBoost · LightGBM</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

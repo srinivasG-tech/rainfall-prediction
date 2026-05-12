@@ -1,0 +1,55 @@
+{
+  "best_model": "LightGBM",
+  "models": {
+    "Logistic Regression": {
+      "accuracy": 61.67,
+      "precision": 59.41,
+      "recall": 61.57,
+      "f1": 60.47,
+      "roc_auc": 66.3
+    },
+    "Random Forest": {
+      "accuracy": 61.88,
+      "precision": 60.73,
+      "recall": 56.47,
+      "f1": 58.52,
+      "roc_auc": 66.62
+    },
+    "XGBoost": {
+      "accuracy": 60.5,
+      "precision": 58.63,
+      "recall": 57.9,
+      "f1": 58.26,
+      "roc_auc": 64.82
+    },
+    "LightGBM": {
+      "accuracy": 62.42,
+      "precision": 60.08,
+      "recall": 62.83,
+      "f1": 61.42,
+      "roc_auc": 67.65
+    }
+  },
+  "features": [
+    "MinTemp",
+    "MaxTemp",
+    "Rainfall",
+    "Evaporation",
+    "Sunshine",
+    "WindGustSpeed",
+    "WindSpeed9am",
+    "WindSpeed3pm",
+    "Humidity9am",
+    "Humidity3pm",
+    "Pressure9am",
+    "Pressure3pm",
+    "Cloud9am",
+    "Cloud3pm",
+    "Temp9am",
+    "Temp3pm",
+    "WindGustDir",
+    "WindDir9am",
+    "WindDir3pm",
+    "RainToday"
+  ]
+}

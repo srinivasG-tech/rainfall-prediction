@@ -1,0 +1,102 @@
+# ==========================
+# Python
+# ==========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+*.pyo
+
+# ==========================
+# Virtual Environments
+# ==========================
+venv/
+env/
+.env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ==========================
+# Environment Variables
+# ==========================
+.env
+.env.local
+.env.*.local
+*.env
+
+# ==========================
+# Jupyter Notebooks
+# ==========================
+.ipynb_checkpoints/
+*.ipynb
+
+# ==========================
+# ML Models & Large Files
+# ==========================
+# Uncomment below to exclude trained model binaries (recommended for large models)
+# models/*.pkl
+# models/*.h5
+# models/*.joblib
+
+# ==========================
+# Data Files (large CSVs)
+# ==========================
+# The raw dataset is large (~4.7MB). Exclude if you prefer users to download it.
+# data/weatherAUS.csv
+
+# ==========================
+# OS & Editor Files
+# ==========================
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ==========================
+# Logs & Temp Files
+# ==========================
+*.log
+*.tmp
+*.bak
+*.cache
+
+# ==========================
+# Flask / Web
+# ==========================
+instance/
+.webassets-cache
+flask_session/
+
+# ==========================
+# pytest / Coverage
+# ==========================
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.cover
+
+# ==========================
+# mypy / type checking
+# ==========================
+.mypy_cache/
+.dmypy.json
+dmypy.json
